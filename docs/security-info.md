@@ -4,7 +4,7 @@ This section outlines how users are managed and secured within the AST Control P
 
 ## User Access and Administration
 
-The AST Control Panel handles user authentication either by the application’s internal account system or by an external IAM ([Keycloak](keycloak.md)).
+The AST Control Panel handles user authentication by the application’s internal account system, by an external OIDC identity provider such as Keycloak ([Authentication and SSO](keycloak.md)), or by both at the same time.
 For more information refer to the [Login and User Management](login.md) section.
 
 

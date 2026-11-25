@@ -15,15 +15,28 @@ After clicking the icon, you will be redirected to the admin page where you can 
 ### User management
 As an administrator, you can access the User Role Maintenance to change roles of other existing users, delete them, or create new users and assign them a password and roles.
 
-!!! info
-    The user management section is disabled if the Keycloak SSO authentication is enabled. 
-    In this case, user management is handled by Keycloak and not by the AST Control Panel.
-    For more information on Keycloak SSO authentication, please refer to the [Keycloak setup](keycloak.md) documentation.
+User management is available with every [authentication provider](keycloak.md) setting. The table lists local users and users who signed in through SSO.
 
 ![users list.png](assets/AdminDocu/users-list.png)
 <figcaption>User management interface. </figcaption>
 
+The *Authorization Methods* column shows how each user can sign in:
+
+| Badge     | Meaning                                                                                       |
+|-----------|-----------------------------------------------------------------------------------------------|
+| **Local** | The user has a local account and can sign in with username and password.                      |
+| **SSO**   | The user is linked to the OIDC identity provider. Hover over the badge to see the configured provider alias, e.g. `keycloak`. |
+
+A user can have both badges. Users with no sign-in method yet are shown with `–`.
+
 To create a new user, click the New User button. To edit details of the current user, click the row in the table and a user details dialog will open where you can edit.
+
+Every user needs a unique email address. The *New password* field is shown only when local authentication is enabled and, when editing, only for users who have a local password.
+
+To give an existing local user SSO access, set their email to their verified email at the identity provider. On their next SSO sign-in the accounts are linked automatically. See [How SSO users are matched to AST users](keycloak.md#how-sso-users-are-matched-to-ast-users).
+
+!!! info
+    For users linked to SSO (SSO badge) the email and the roles cannot be edited, because they are managed by the identity provider. The edit dialog shows *Roles are managed in Keycloak.* for every identity provider. Their roles are updated from the token on every request. You can still change their name and deactivate them; a deactivated user cannot sign in through SSO.
 
 ![create_user.png](assets/AdminDocu/create_user.png)
 <figcaption>User Role Maintenance interface. </figcaption>

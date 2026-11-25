@@ -57,7 +57,7 @@ nav:
         - System requirements: system_requirements.md
         - HP ALM: alm.md
         - Jira Xray: jira_xray.md
-        - Keycloak: keycloak.md
+        - Authentication and SSO (OIDC): keycloak.md
         - Git: git.md
         - AI integration: ai.md
     - FAQ: faq.md

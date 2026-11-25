@@ -30,8 +30,18 @@ You can do this via setting correct environment variables in your deployment fil
 
 ---
 
-#### After Keycloak activation, I am getting 401 Unauthorized error when trying to access the API, how to fix it?
-After the activation of the Keycloak profile, the authentication endpoint is disabled and each request to the API will require a Bearer token. For more information on how to set up Keycloak integration, see the [Keycloak documentation](keycloak.md).
+#### After SSO activation, I am getting 401 Unauthorized error when trying to access the API, how to fix it?
+When only the `oidc-rs` provider is enabled, the authentication endpoint is disabled and each request to the API will require a Bearer token from your identity provider. If you also need local accounts, enable both providers with `AST_CONTROL_PANEL_AUTH_PROVIDERS=local,oidc-rs`. Also check that the `iss` claim of the token matches `SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI`. For more information, see [Authentication and SSO (OIDC)](keycloak.md).
+
+---
+
+#### Signing in through SSO fails with 403 Forbidden, how to fix it?
+Check the `message` in the response:
+
+- *A local account already uses this username*: a local AST user has the same username as the SSO user. Set that local user's email to the user's verified email at the identity provider in [User management](admin.md#user-management); the next SSO sign-in links both accounts. Make sure the identity provider sends the `email_verified` claim.
+- *User account is disabled*: the user is deactivated in the AST Control Panel. Activate the user in [User management](admin.md#user-management).
+
+See [How SSO users are matched to AST users](keycloak.md#how-sso-users-are-matched-to-ast-users).
 
 ---
 

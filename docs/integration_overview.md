@@ -1,7 +1,7 @@
 # Integration guide
 
 This section provides information on how to integrate with various tools. For example ALM or Xray.
-You can also find information on how to set up SSO with Keycloak in this section. 
+You can also find information on how to set up local authentication and SSO with an OIDC identity provider such as Keycloak in this section. 
 Each integration has its own documentation page where you can find detailed instructions on how to set up the integration and use it.
 
 The instructions on how to deploy the app and also the app requirements are also provided in this section.
@@ -61,8 +61,8 @@ You can use the sidebar on the left for navigation or use the tiles below to nav
 
             <a class="card-link" href="../keycloak">
                 <article>
-                    <h3>Keycloak</h3>
-                    <p>Setup SSO with Keycloak </p>
+                    <h3>Authentication and SSO</h3>
+                    <p>Local accounts and SSO with OIDC providers</p>
                     <p><strong>See section →</strong></p>
                 </article>
             </a>

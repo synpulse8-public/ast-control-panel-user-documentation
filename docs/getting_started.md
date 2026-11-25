@@ -10,7 +10,7 @@ Prerequisites checklist:
 - [Deployment](deployment.md)
 - After signing in with the default administrator (see [First login](#first-login)), upload the initial [configuration files](configuration_files.md).
 - Then modify the default administrator account or create a dedicated admin account and remove the default one. See [Administration](admin.md#user-management) for more information.
-- If you use Keycloak SSO instead of local accounts, skip signing in with and replacing the default admin account; configuration files must still be uploaded. See [Keycloak](keycloak.md).
+- If you use only SSO (`AST_CONTROL_PANEL_AUTH_PROVIDERS=oidc-rs`) instead of local accounts, skip signing in with and replacing the default admin account; configuration files must still be uploaded. See [Authentication and SSO (OIDC)](keycloak.md).
 
 ## First login
 - Open the Control Panel URL
