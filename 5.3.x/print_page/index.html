@@ -15,7 +15,7 @@
       
       
       <link rel="icon" href="../assets/global/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -8066,6 +8066,11 @@ Always ensure that the database is rolled back to the state before the upgrade b
 <ul>
 <li>Fixed issue where the Xray sync would crash for Skipped execution status. Skipped reports as Aborted in Xray when triggering the Resend to Xray button.</li>
 <li>Fixed issue where Xray could not reach host when going via a proxy. The proxy can be configured via environment variables. <a href="#jira_xray-proxy-settings-optional">Read more</a></li>
+</ul>
+<h2 id="release_notes-version-532">Version 5.3.2</h2>
+<h4 id="release_notes-bug-fixes_2">Bug Fixes</h4>
+<ul>
+<li>Fixed uploading of the AST Core HTML and Excel report templates failing on new installations. Existing data stored in the reserved slots is moved automatically during the upgrade.</li>
 </ul></section></div><style>.print-site-enumerate-headings #introduction > h1:before { content: '1 ' }
 
                 .print-site-enumerate-headings #introduction h2:before { content: '1.' counter(counter-introduction-2) ' ' }
@@ -8271,7 +8276,7 @@ Always ensure that the database is rolled back to the state before the upgrade b
       <script id="__config" type="application/json">{"annotate": null, "base": "/", "features": ["navigation.tracking"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../js/print-site.js"></script>
       

@@ -2,14 +2,14 @@
   {
     "version": "5.4.x",
     "title": "5.4.x",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "5.3.x",
     "title": "5.3.x",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "5.2.x",
