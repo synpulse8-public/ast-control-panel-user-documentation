@@ -37,3 +37,11 @@
 
 - Fixed issue where the Xray sync would crash for Skipped execution status. Skipped reports as Aborted in Xray when triggering the Resend to Xray button.
 - Fixed issue where Xray could not reach host when going via a proxy. The proxy can be configured via environment variables. [Read more](jira_xray.md#proxy-settings-optional)
+
+## Version 5.3.2
+
+#### Bug Fixes
+
+- Fixed uploading of the AST Core HTML and Excel report templates failing on new installations. Existing data stored in the reserved slots is moved automatically during the upgrade.
+
+
