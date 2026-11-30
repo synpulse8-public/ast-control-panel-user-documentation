@@ -103,6 +103,14 @@ In the configuration files you can set up files necessary for the application:
 
 For file contents and examples, see [Configuration files](configuration_files.md).
 
+For `ast.properties` and `ast.globalsettings` the **View effective** button opens the file as it is written for script runs, including the Avaloq instances and overrides defined in the deployment. Passwords and other secrets are shown as `****`.
+For more details see [Order in which the values are applied](configuration_files.md#order-in-which-the-values-are-applied).
+
+!!! info
+    If the AST Core configuration comes from the deployment (`ast-core.configuration-source: yaml`), a notice is shown above the configuration files and the **Upload** button of `ast.properties` and `ast.globalsettings` is disabled.
+    The *Core properties file path* in the application configuration is read-only as well. Use **View effective** to see the configuration in use.
+    For more details see [Configuration via YAML and environment variables](configuration_files.md#configuration-via-yaml-and-environment-variables).
+
 #### Manage external IDs
 The **Manage external IDs** section is used for the bulk upload and download of external test case IDs (External HP ALM IDs and External Xray IDs) via CSV files.
 It is located between the configuration files and the application configuration section and is only shown when the [ALM](alm.md) or the [Xray](jira_xray.md) integration is enabled.
@@ -124,7 +132,7 @@ In the application configuration section you can set up various properties:
 | Property                  | Description                                                                                                                                                                                                                                                                           |
 |---------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Web domain                | Web domain for project.                                                                                                                                                                                                                                                               |
-| Core properties file path | Path to the ast.properties file if you would decide to mount it to the image. For more details on how to mount this file see [Mounting of ast.properties](deployment.md#mounting-of-astproperties-optional) section.                                                                  |
+| Core properties file path | Path to the ast.properties file if you would decide to mount it to the image. For more details on how to mount this file see [Mounting of ast.properties](deployment.md#mounting-of-astproperties-optional) section. Deprecated, and read-only when the AST Core configuration comes from the deployment (see [Configuration source](configuration_files.md#configuration-source)). |
 | Max parallel processes    | The number of maximum parallel processes for test execution. This is used to limit the number of parallel executions that can be run at the same time. If the number of scheduled executions exceeds this number, the additional executions will be queued until a slot is available. |
 | Alm enabled               | Flag to enable or disable the ALM integration. If set to true, more options will be available in the configuration for ALM integration. For more details on ALM integration see [ALM integration](alm.md) documentation.                                                              |
 | Xray enabled              | Flag to enable or disable the Xray integration. If set to true, more options will be available in the configuration for Xray integration. For more details on Xray integration see [Xray integration](jira_xray.md) documentation.                                                    |

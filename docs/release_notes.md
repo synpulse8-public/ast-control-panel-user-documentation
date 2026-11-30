@@ -7,7 +7,17 @@
 - Local authentication and SSO through an OIDC identity provider (e.g. Keycloak) can now be enabled at the same time with the new `AST_CONTROL_PANEL_AUTH_PROVIDERS` setting (`local`, `oidc-rs` or `local,oidc-rs`). One AST user can sign in both locally and through SSO, and User management now lists SSO users with their authorization methods. [Read more](keycloak.md)
 - Passwords can be set and changed only for users with a local password, and users can change their own password only in a session signed in with their local account. [Read more](login.md#account-settings)
 - Roles of users linked to SSO are taken from the identity provider's token on every request and cannot be edited in User management. [Read more](admin.md#user-management)
+- The AST Core configuration (`ast.globalsettings`, `ast.properties` and the Avaloq instances) can now be defined in the deployment, through a YAML file or `ASTCORE_*` environment variables, instead of uploading the files. Set `ast-core.configuration-source` to `yaml` to use it. [Read more](configuration_files.md#configuration-via-yaml-and-environment-variables)
+- Avaloq instances can be configured with `ast-core.avaloq-instances`, so Avaloq passwords can be stored in Kubernetes secrets. Avaloq instances and single global settings or properties can also be overridden on top of the uploaded files. [Read more](configuration_files.md#avaloq-instances)
+- The new **View effective** button in Admin > Configuration shows `ast.properties` and `ast.globalsettings` as they are written for script runs, with secrets masked. [Read more](admin.md#configuration)
+- The application checks the AST Core configuration from the deployment on startup and does not start if it is invalid. The active configuration source is logged on startup and returned by `/management/info`. [Read more](configuration_files.md#validation)
+- The helm chart `Values.yaml` contains examples of the `ASTCORE_*` environment variables, and empty `env` values or values containing quotes are now rendered correctly in the deployment. [Read more](deployment.md#using-env-and-envsecrets)
+
+#### Changes
+
+- When `ast-core.configuration-source` is `yaml`, uploading `ast.properties` and `ast.globalsettings` and changing the *Core properties file path* in the Admin UI is disabled. [Read more](admin.md#configuration)
 
 #### Deprecated
 
 - The `keycloak` Spring profile is deprecated. Use `AST_CONTROL_PANEL_AUTH_PROVIDERS=oidc-rs` instead. The profile still works when `AST_CONTROL_PANEL_AUTH_PROVIDERS` is not set and logs a warning on startup. [Read more](keycloak.md#migrating-from-the-keycloak-profile)
+- The file-based AST Core configuration is deprecated: uploading `ast.properties` and `ast.globalsettings` in the Admin UI, mounting `ast.properties` via `ast-core.properties-file-path` and the `astPropertiesFileName` value of the helm chart. It is still the default (`ast-core.configuration-source: file`) and logs a warning on startup. [Read more](configuration_files.md#migrating-to-the-yaml-configuration)

@@ -12,9 +12,9 @@ Restart the pod where the application is running. This will trigger the schedule
 ---
 
 #### Can the Avaloq database connection credentials be stored as a secret?
-At the moment it is not possible to store the secrets separately. 
-You need to store the ast.properties file as a whole in a secret if you want to use secrets for storing the database connection details.
-For more information see [Mounting of ast.properties (Optional)](deployment.md#mounting-of-astproperties-optional) section in the [Deployment](deployment.md) documentation.
+Yes. Define the Avaloq instances in the deployment with the `ASTCORE_AVALOQINSTANCES_<i>_*` environment variables and take the password from a Kubernetes secret via `envSecrets`, e.g. `ASTCORE_AVALOQINSTANCES_0_PASSWORD`.
+This works with both configuration sources, so you can also keep the uploaded ast.properties file and only move the Avaloq connections to the deployment.
+For more information see [Configuration via environment variables](configuration_files.md#configuration-via-environment-variables) in the [Configuration files](configuration_files.md) documentation.
 
 ---
 

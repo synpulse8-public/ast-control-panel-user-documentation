@@ -16,7 +16,8 @@ SPRING_DATASOURCE_USERNAME=your_username
 
 SPRING_DATASOURCE_PASSWORD=your_password
 ```
-Then you need to manually upload the required configuration files (see [Configuration files](configuration_files.md)) or mount the ast.properties file as described in [Mounting of ast.properties](#mounting-of-astproperties-optional)
+Then you need to configure AST Core, either through environment variables in the deployment (recommended, see [Configuration via YAML and environment variables](configuration_files.md#configuration-via-yaml-and-environment-variables)) or by uploading the required configuration files in the Admin UI (see [Configuration files](configuration_files.md)).
+The license file always has to be uploaded in the Admin UI.
 
 If you would need further settings like ingress, resources, port, replicas and others please refer to the `Values.yaml` file in the provided helm chart. For environment variables settings, secret settings, SSL and other please refer to the sections below.
 
@@ -56,6 +57,8 @@ envSecrets:
     secretName: ast-control-panel-db-password-secret
     key: password
 ```
+The AST Core configuration (global settings, properties and Avaloq instances) can be set up the same way with the `ASTCORE_*` environment variables. See [Configuration via environment variables](configuration_files.md#configuration-via-environment-variables).
+
 #### Using the spring additional configuration file
 Alternatively, you can set up environment variables by using an additional configuration file. You can create a file named `ast-control-panel.properties` and add your environment variables in the following format:
 ```properties
@@ -90,6 +93,10 @@ volumes:
         name: astconfig
 ```
 #### Mounting of ast.properties (Optional)
+!!! warning "Deprecated"
+    Mounting `ast.properties` is deprecated and will be removed in a later release. It is used only when `ast-core.configuration-source` is `file` (the default) and is ignored when it is `yaml`.
+    Configure AST Core through `env` and `envSecrets` instead, see [Configuration via environment variables](configuration_files.md#configuration-via-environment-variables) and [Migrating to the YAML configuration](configuration_files.md#migrating-to-the-yaml-configuration).
+
 If you want to mount(For more detail see [Mounting Volumes](#mounting-volumes)) the ```ast.properties``` instead of uploading them manually in the admin section of the app, you can use the provided config map. 
 You need to put the file you want to mount into the ```files``` directory of the helm chart and then specify the name of the file in the `Values.yaml` file.
 For mounting of the ```ast.properties``` you can use the core-config config map. For example, for ```ast.properties``` the subpath is ```ast.properties```.
@@ -185,7 +192,7 @@ You can run the application in the command line using docker. The app should be 
 ```bash
 docker run -e SPRING_DATASOURCE_USERNAME=your_username -e SPRING_DATASOURCE_URL=jdbc:oracle:thin:@your_db_address:1521/YOUR_SCHEMA -e SPRING_DATASOURCE_PASSWORD=your_password --network host path/to/your/image/ast-control-panel:image_tag
 ```
-After the application is started you need to upload the required configuration files (see [Configuration files](configuration_files.md)) or mount the ast.properties file as described in [Mounting of ast.properties](#mounting-of-astproperties-optional).
+You can pass the AST Core configuration as `ASTCORE_*` environment variables with `-e` (see [Configuration via environment variables](configuration_files.md#configuration-via-environment-variables)), or upload the required configuration files after the application is started (see [Configuration files](configuration_files.md)).
 
 As in the helm chart deployment, you can also set up environment variables using an additional configuration file and mount it as a volume in the docker container. 
 You can use the same example of the `ast-control-panel.properties` file and specify the path to this file in the `SPRING_CONFIG_ADDITIONAL_LOCATION` environment variable.
@@ -201,7 +208,7 @@ The standard endpoints such as `/actuator/health` or `/actuator/info` are not av
 | Endpoint             | Purpose                                                                                                                              |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | `/management/health` | Health status of the application. Use it for Kubernetes liveness/readiness probes, load balancer health checks and monitoring tools. |
-| `/management/info`   | Application information such as the deployed version (`git.build.version`), commit ID and active Spring profiles.                    |
+| `/management/info`   | Application information such as the deployed version (`git.build.version`), commit ID, active Spring profiles and the AST Core configuration source (`astCore.configurationSource`). |
 
 Both endpoints are accessible without authentication.
 
