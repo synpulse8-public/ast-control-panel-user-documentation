@@ -52,3 +52,9 @@
 - The Failed execution result is now shown in yellow instead of orange everywhere in the Control Panel (badges, run history, test set summary, charts). Error stays red.
 - Updated to Spring boot 4.1.3
 - Updated base image Java version to eliminate the Java4Shell vulnerability
+
+## Version 5.4.2
+
+#### Bug Fixes
+
+- Fixed uploading of the AST Core HTML and Excel report templates failing on new installations. Existing data stored in the reserved slots is moved automatically during the upgrade.
