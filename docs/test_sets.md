@@ -199,6 +199,9 @@ To save changes you made to the test set you need to click on the `Save` button,
 ### Summary tab
 The Summary tab shown in the image below allows you to select the instance on which the selected test set was executed and the date range for which you want to see the summary.
 Summary works as an overview. For more details, check the Reports tab.
+
+The table lists the latest execution of each test case in the test set. The **Execution Status** column shows its result with the same status icons as the execution report and the [run history](test_case_repository.md#run-history) of a test case. Hover over an icon to see the status as text. Click the column header to sort the table by status. A dash (**-**) is shown when the execution has no recognized result.
+
 ![tssummarytab.png](assets/ControlPanelDocu/tssummarytab.png)
 <figcaption>Summary tab content with displayed data for specific instance and date range</figcaption>
 

@@ -16,6 +16,7 @@
 #### Changes
 
 - The AI assistant moved from the floating button in the editor to the new **AI Assistant** tab in the right panel of an open test case, next to the **Details** tab. The chat offers quick actions, keeps a separate history for each test case and shows errors with options to try again or change the request. **Apply** replaces the editor content without saving the test case. [Read more](ai.md#ai-assistant)
+- Execution results use the same filled status icons everywhere: the **Result** column of the test set Summary tab and of the run history dialog is now an **Execution Status** column with the icons of the execution report, and the *Last 10 runs* strip of a test case shows these icons instead of colored squares. Hover over an icon to see the status. [Read more](test_case_repository.md#run-history)
 - When `ast-core.configuration-source` is `yaml`, uploading `ast.properties` and `ast.globalsettings` and changing the *Core properties file path* in the Admin UI is disabled. [Read more](admin.md#configuration)
 
 #### Deprecated

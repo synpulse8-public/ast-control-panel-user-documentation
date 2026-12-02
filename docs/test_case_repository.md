@@ -103,22 +103,24 @@ The section is shown only for test cases, not for methods. It appears after the 
 The **Last run** card consists of two parts:
 
 1. **Last run**: the status, date and duration of the most recent run. Click it to open the [execution report](#execution-reporting) of that run.
-2. **Last 10 runs**: a strip of up to ten squares, one for each of the latest finished runs. The oldest run is on the left and the newest run is on the right, like a timeline. Above the strip, the summary *X of Y passed* shows how many of the displayed runs were successful.
+2. **Last 10 runs**: a strip of up to ten status icons, one for each of the latest finished runs. The oldest run is on the left and the newest run is on the right, like a timeline. Above the strip, the summary *X of Y passed* shows how many of the displayed runs were successful.
 
-If the test case has fewer than ten finished runs, the missing squares are shown as empty dashed boxes on the left, so the newest run is always at the right end of the strip.
+If the test case has fewer than ten finished runs, the missing runs are shown as empty grey circles on the left, so the newest run is always at the right end of the strip.
 
-Hover over a square to see the result and the date and time when the run finished, for example *Success, 12.11.2026 14:32*.
+Hover over an icon to see the result and the date and time when the run finished, for example *Success, 12.11.2026 14:32*.
 
-Each square shows the result of the run with a color and an icon:
+The strip uses the same execution status icons as the [execution report](#execution-reporting), the [run history dialog](#run-history-dialog) and the [Summary tab](test_sets.md#summary-tab) of a test set:
 
-| Result    | Color  | Icon           |
-|-----------|--------|----------------|
-| Success   | Green  | Check mark     |
-| Failed    | Yellow | Cross          |
-| Error     | Red    | Warning sign   |
-| Skipped   | Blue   | Skip forward   |
-| Cancelled | Purple | Prohibited     |
-| Unknown   | Grey   | Dash           |
+| Result       | Color  | Icon                         |
+|--------------|--------|------------------------------|
+| Success      | Green  | Check mark in a circle       |
+| Failed       | Yellow | Exclamation mark in a circle |
+| Error        | Red    | Cross in a circle            |
+| Skipped      | Blue   | Skip forward in a circle     |
+| Cancelled    | Purple | Prohibited sign              |
+| Not Executed | Grey   | Minus in a circle            |
+
+A run with an unknown result is shown with the grey *Not Executed* icon, and its tooltip shows *Unknown*.
 
 !!! info
     Only runs with the result **Success** count as passed in the *X of Y passed* summary. Skipped and cancelled runs count towards the total but not as passed.
@@ -136,7 +138,7 @@ The runs are listed from the newest to the oldest, based on the time they finish
 | Executed version | The [version](#test-case-history) of the test case that was executed. The label **New version** marks the first run of that version, so you can see where a change to the test case started to be executed. |
 | Started          | Date and time when the run started.                                                                                                                                                                         |
 | Finished         | Date and time when the run finished.                                                                                                                                                                        |
-| Result           | Result of the run: Success, Failed, Error, Skipped or Cancelled.                                                                                                                                            |
+| Execution Status | Result of the run as a status icon (Success, Failed, Error, Skipped or Cancelled). Hover over the icon to see the status as text.                                                                           |
 | Instance         | The Avaloq instance the run was executed on.                                                                                                                                                                |
 | Xray Sync Status | Shown only when the [Jira Xray](jira_xray.md) integration is enabled. See [Xray sync status](#xray-sync-status) below.                                                                                      |
 | Reports          | Opens a menu to download the reports of the run, see [Downloading reports](#downloading-reports) below.                                                                                                     |
