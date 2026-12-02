@@ -312,7 +312,9 @@ You can create a copy of an existing test set, for example to use it as a starti
 
 The copy is created immediately, without a dialog. When it is created, a confirmation message is shown and the new test set is opened.
 
-The copy is named *Copy of* followed by the name of the original test set, for example *Copy of Regression*. If a test set with this name already exists, a number is added, for example *Copy of Regression (1)*, *Copy of Regression (2)* and so on. The comparison ignores upper and lower case.
+The copy is named after the original test set followed by *[Copy]*, for example *Regression [Copy]*. If a test set with this name already exists, a number is added, for example *Regression [Copy] (1)*, *Regression [Copy] (2)* and so on. The comparison ignores upper and lower case.
+
+If the name of the original test set is too long to add the suffix within the maximum length of a test set name (255 bytes), the end of the original name is cut off so that the suffix still fits.
 
 ![test-set-duplicate-result.png](assets/ControlPanelDocu/test-set-duplicate-result.png)
 <figcaption>Newly created copy of a test set with the confirmation message</figcaption>
