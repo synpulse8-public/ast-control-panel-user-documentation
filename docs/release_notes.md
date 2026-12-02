@@ -22,3 +22,7 @@
 
 - The `keycloak` Spring profile is deprecated. Use `AST_CONTROL_PANEL_AUTH_PROVIDERS=oidc-rs` instead. The profile still works when `AST_CONTROL_PANEL_AUTH_PROVIDERS` is not set and logs a warning on startup. [Read more](keycloak.md#migrating-from-the-keycloak-profile)
 - The file-based AST Core configuration is deprecated: uploading `ast.properties` and `ast.globalsettings` in the Admin UI, mounting `ast.properties` via `ast-core.properties-file-path` and the `astPropertiesFileName` value of the helm chart. It is still the default (`ast-core.configuration-source: file`) and logs a warning on startup. [Read more](configuration_files.md#migrating-to-the-yaml-configuration)
+
+#### Removed
+
+- The deprecated endpoint `GET /api/execution/SGKB/Jira/XRay/{processExecutorId}` was removed. Use `GET /api/execution/xray/{processExecutorId}` instead, which returns the same Xray JSON of a script run.
