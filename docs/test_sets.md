@@ -25,6 +25,45 @@ An important feature of this menu is the context menu, which appears when a user
 | Execute Now          | Immediate execution of test set                                                              |
 | Delete Test Set      | Deletes test set                                                                             |
 
+### Selecting several test sets
+You can select several test sets in the repository tree to run an action on all of them at once, for example to [execute them together](#executing-several-test-sets-at-once).
+
+| Action                          | Result                                                                         |
+|---------------------------------|--------------------------------------------------------------------------------|
+| `Ctrl` + click (`Cmd` on macOS) | Adds the test set to the selection, or removes it if it is already selected    |
+| `Shift` + click                 | Selects all test sets between the last clicked test set and the clicked one    |
+| `Ctrl` + `Shift` + click        | Adds the range to the current selection instead of replacing it                |
+| Click                           | Opens the test set and clears the selection                                    |
+
+The test set that is currently open counts as selected, so when you start a selection with `Ctrl` + click or `Shift` + click, the open test set is included. A range only contains the test sets that are visible in the tree, so you can use the filter to narrow it down.
+
+When at least two test sets are selected, click the three dots next to one of the selected test sets to open the context menu for the whole selection. It offers two actions for all selected test sets:
+
+![test-set-multi-select-menu.png](assets/ControlPanelDocu/test-set-multi-select-menu.png)
+<figcaption>Context menu for several selected test sets</figcaption>
+
+| Action      | Description                                                                                   |
+|-------------|-----------------------------------------------------------------------------------------------|
+| Execute now | Immediate execution of all selected test sets, see [Executing several test sets at once](#executing-several-test-sets-at-once) |
+| Delete      | Deletes all selected test sets, see [Deleting several test sets](#deleting-several-test-sets) |
+
+If you click the three dots next to a test set that is not selected, the usual context menu for that single test set is shown.
+
+### Deleting several test sets
+To delete several test sets at once, [select them](#selecting-several-test-sets), click the three dots next to one of the selected test sets and choose **Delete**.
+
+The **Delete test sets** dialog shows how many test sets will be deleted and lists their names. Click **Delete** to confirm or **Cancel** to keep the test sets.
+
+![test-set-delete-several-dialog.png](assets/ControlPanelDocu/test-set-delete-several-dialog.png)
+<figcaption>Confirmation dialog for deleting several test sets</figcaption>
+
+The test sets are deleted together: either all of them are deleted or, if an error occurs, none of them. For example, if another user has already deleted one of the selected test sets, nothing is deleted, an error message is shown and the tree is refreshed. Select the remaining test sets again and repeat the deletion.
+
+When the test sets are deleted, the message *N test sets have been deleted.* is shown and the selection is cleared. If the test set that was open is one of them, it is closed.
+
+!!! info
+    Existing executions of the deleted test sets are not deleted. They stay in the [Executions](executions.md) tab, but are no longer linked to a test set.
+
 The primary content area is divided into two key sections. At the top, a metadata panel displays the Name, Description, and unique Test Set ID. This provides quick, high-level context about the selected set. Below this, a tabbed interface further organizes the information. 
 
 ![test_sets_overview.png](assets/UserDocumentationM/test_sets_overview.png)
@@ -333,6 +372,27 @@ The execution history of the original test set, including its scheduled executio
 
 ## Scheduling and Executing Test Sets
 If you want to execute a test set immediately, you can select 'Execute now' from the Definitions tab. This will run the test set on selected instance and show results in Reports tab.
+
+### Executing several test sets at once
+To start several test sets immediately, [select them](#selecting-several-test-sets) in the repository tree, click the three dots next to one of the selected test sets and choose **Execute now**.
+
+Each test set is started as its own execution on the Avaloq instance selected in the header, the same as when you use **Execute now** for a single test set. You can follow the executions in the Reports tab of each test set and in the [Executions](executions.md) tab.
+
+When the executions are created, a message shows the result:
+
+| Message                                                    | Meaning                                                                                                                        |
+|------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| *N test sets were scheduled for immediate execution*       | All selected test sets were started.                                                                                           |
+| *X of N test sets were scheduled for immediate execution*  | Some test sets could not be started. The message lists them after *Could not start:* together with the reason.                 |
+| *No test sets were scheduled for immediate execution*      | None of the selected test sets could be started. The message lists them after *Could not start:* together with the reason.     |
+
+If one test set cannot be started, the others are still started. To start a failed test set again, open it and use **Execute Now**.
+
+![test-set-execute-several-message.png](assets/ControlPanelDocu/test-set-execute-several-message.png)
+<figcaption>Message after all selected test sets were started</figcaption>
+
+!!! info
+    Like **Execute now** for a single test set, the executions are started without a Jira Xray Execution ID, so their results are not sent to Xray. Use **Schedule** for each test set if the results should be synchronized.
 
 When clicking on the Schedule button a dialog will appear, allowing you to set up the parameters for scheduling the execution of the test set. You can select the specific test set and instance on which it will run, as well as the scheduled date and time for execution. 
 Additionally, there are options to configure recurrence if you want the test set to run on a regular basis.

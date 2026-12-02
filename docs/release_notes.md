@@ -12,6 +12,8 @@
 - The new **View effective** button in Admin > Configuration shows `ast.properties` and `ast.globalsettings` as they are written for script runs, with secrets masked. [Read more](admin.md#configuration)
 - The application checks the AST Core configuration from the deployment on startup and does not start if it is invalid. The active configuration source is logged on startup and returned by `/management/info`. [Read more](configuration_files.md#validation)
 - The helm chart `Values.yaml` contains examples of the `ASTCORE_*` environment variables, and empty `env` values or values containing quotes are now rendered correctly in the deployment. [Read more](deployment.md#using-env-and-envsecrets)
+- Several test sets can be selected in the test set tree with `Ctrl` + click and `Shift` + click and executed at once with **Execute now** from the context menu. Each test set is started as its own execution, and a message shows which test sets could not be started. [Read more](test_sets.md#executing-several-test-sets-at-once)
+- Several selected test sets can be deleted at once with **Delete** from the context menu. After a confirmation, either all selected test sets are deleted or none of them. Their executions are kept. [Read more](test_sets.md#deleting-several-test-sets)
 
 #### Changes
 
