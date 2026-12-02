@@ -48,6 +48,9 @@ When Xray or ALM integration is set up, you can also see and edit the linked ext
 
 The last run status is clickable and opens a dialog where you can download the execution report.
 
+!!! info
+    When the [AI integration](ai.md) is enabled, the right panel of a test case has two tabs: **Details** with the information described in this section, and **AI Assistant** with the chat with the AI. See [AI assistant](ai.md#ai-assistant).
+
 #### Test case data
 Test data can also be uploaded in this section. You can also download the data file that is currently in use or remove it.
 

@@ -15,6 +15,7 @@
 
 #### Changes
 
+- The AI assistant moved from the floating button in the editor to the new **AI Assistant** tab in the right panel of an open test case, next to the **Details** tab. The chat offers quick actions, keeps a separate history for each test case and shows errors with options to try again or change the request. **Apply** replaces the editor content without saving the test case. [Read more](ai.md#ai-assistant)
 - When `ast-core.configuration-source` is `yaml`, uploading `ast.properties` and `ast.globalsettings` and changing the *Core properties file path* in the Admin UI is disabled. [Read more](admin.md#configuration)
 
 #### Deprecated
