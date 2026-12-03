@@ -14,6 +14,7 @@
 - The helm chart `Values.yaml` contains examples of the `ASTCORE_*` environment variables, and empty `env` values or values containing quotes are now rendered correctly in the deployment. [Read more](deployment.md#using-env-and-envsecrets)
 - Several test sets can be selected in the test set tree with `Ctrl` + click and `Shift` + click and executed at once with **Execute now** from the context menu. Each test set is started as its own execution, and a message shows which test sets could not be started. [Read more](test_sets.md#executing-several-test-sets-at-once)
 - Several selected test sets can be deleted at once with **Delete** from the context menu. After a confirmation, either all selected test sets are deleted or none of them. Their executions are kept. [Read more](test_sets.md#deleting-several-test-sets)
+- A trial run that is still going can be stopped with the stop icon next to the name of its window. The log collected so far is kept, and the window shows the run as **Cancelled**. [Read more](test_case_repository.md#stopping-a-trial-run)
 
 #### Changes
 

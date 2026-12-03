@@ -255,6 +255,7 @@ The window shows *Waiting for execution to start…* until the first log lines a
 - The log automatically scrolls to the newest lines. If you scroll up to read an older part, automatic scrolling stops. Scroll back to the bottom to resume it.
 - When the execution has finished, the notification *Execution completed* is shown.
 - If the trial run cannot be started, the window shows the error message and the notification *Trial run failed.* is shown.
+- If you [stop the trial run](#stopping-a-trial-run), the notification *Trial run stopped.* is shown.
 
 **Window behaviour**
 
@@ -264,7 +265,8 @@ The window shows *Waiting for execution to start…* until the first log lines a
 - To close a single window, click the **X** next to its name. To close the whole panel together with all its windows, click **Close** on the right side of the panel.
 
 !!! warning
-    A trial run is stopped automatically when its log is no longer being followed, for example when you close its window, close the whole panel or close the browser tab.
+    Closing a window does not stop its trial run. To end a run immediately, [stop it](#stopping-a-trial-run) before you close its window.
+    A trial run whose log is no longer being followed, for example because you closed its window, closed the whole panel or closed the browser tab, keeps running on the server and is stopped automatically after 3 minutes.
 
 **Panel controls**
 
@@ -274,6 +276,25 @@ The window shows *Waiting for execution to start…* until the first log lines a
 | Collapse/Expand | Hides the log content and leaves only the window names visible, or shows the log content again. |
 | Copy            | Copies the log of the selected window to the clipboard.                                         |
 | Close           | Closes the panel and all its windows, including pinned ones.                                    |
+
+##### Stopping a trial run
+You can stop a trial run that is still waiting to start or running, for example when you notice a mistake in the test case and do not want to wait until the run has finished.
+
+To stop a trial run, click the stop icon next to the name of its window. Hover over the icon to see the **Stop** tooltip. The icon is shown only while the run is in progress. Pinned windows can be stopped the same way.
+
+![trial-run-stop.png](assets/ControlPanelDocu/trial-run-stop.png)
+<figcaption>Stop icon of a running trial run window</figcaption>
+
+After you click the stop icon:
+
+- The icon is disabled and its tooltip changes to **Stopping** until the run has ended. If the run has not started yet, it is stopped as soon as it starts.
+- The log collected so far stays in the window, and the line *Trial run stopped by user.* is added at the end.
+- The notification *Trial run stopped.* is shown, and the window shows the **Cancelled** status icon next to its name.
+
+![trial-run-stopped.png](assets/ControlPanelDocu/trial-run-stopped.png)
+<figcaption>A stopped trial run with the Cancelled status icon, its log kept and the <em>Trial run stopped.</em> notification</figcaption>
+
+If the run cannot be stopped, the notification *Could not stop the trial run.* is shown and the window shows the run as running again, so you can try to stop it once more. A run that has already finished when the stop arrives is not affected.
 
 ##### Pinning trial run windows
 Pin a window when you want to keep its log, for example to compare the results of the current run with a previous run of the same test case.
