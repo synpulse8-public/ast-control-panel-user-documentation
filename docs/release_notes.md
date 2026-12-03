@@ -30,4 +30,5 @@
 
 #### Removed
 
+- The JHipster framework was removed. Its `jhipster.*` properties are now `ast-control-panel.*`, so rename environment variables such as `JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET` to `AST_CONTROL_PANEL_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET`. The old names are no longer read. [Read more](deployment.md#jwt-configuration)
 - `GET /api/execution/SGKB/Jira/XRay/{processExecutorId}`; use `GET /api/execution/xray/{processExecutorId}` instead.

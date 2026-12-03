@@ -25,15 +25,15 @@ If you would need further settings like ingress, resources, port, replicas and o
 
 The following properties control JWT authentication and should be reviewed before deployment.
 
-| Property                                                                         | Description                                       | Default                         |
-|----------------------------------------------------------------------------------|---------------------------------------------------|---------------------------------|
-| `JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET`                             | Secret used for signing and validating JWT tokens | Provided, but should be changed |
-| `JHIPSTER_SECURITY_AUTHENTICATION_JWT_TOKEN_VALIDITY_IN_SECONDS`                 | Token expiration duration                         | 86400 (24 hours)                |
-| `JHIPSTER_SECURITY_AUTHENTICATION_JWT_TOKEN_VALIDITY_IN_SECONDS_FOR_REMEMBER_ME` | Token expiration when "remember me" is selected   | 2592000 (30 days)               |
+| Property                                                                                  | Description                                       | Default                         |
+|-------------------------------------------------------------------------------------------|---------------------------------------------------|---------------------------------|
+| `AST_CONTROL_PANEL_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET`                             | Secret used for signing and validating JWT tokens | Provided, but should be changed |
+| `AST_CONTROL_PANEL_SECURITY_AUTHENTICATION_JWT_TOKEN_VALIDITY_IN_SECONDS`                 | Token expiration duration                         | 86400 (24 hours)                |
+| `AST_CONTROL_PANEL_SECURITY_AUTHENTICATION_JWT_TOKEN_VALIDITY_IN_SECONDS_FOR_REMEMBER_ME` | Token expiration when "remember me" is selected   | 2592000 (30 days)               |
 
 
 !!! warning "Important"
-    We advise to set the property JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET with a BASE64 encoding at least 256 bits long.
+    We advise to set the property AST_CONTROL_PANEL_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET with a BASE64 encoding at least 256 bits long.
     You can use the openssl library with this command to generate the string: `openssl rand -base64 64`.
 
 The base64 secret should be stored as a Kubernetes secret (see [Using env and envSecrets](#using-env-and-envsecrets))
