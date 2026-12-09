@@ -3,7 +3,7 @@
 The solution uses these technologies and frameworks:
 
 - React 18
-- Java 25 with Spring Boot 4.1.x
+- Java 25 with Spring Boot 4.2.x
 - Oracle DB(Client owned)
 
 ### Minimal requirements for deployment
