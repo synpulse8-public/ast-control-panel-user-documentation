@@ -15,6 +15,7 @@
 - Multiple test sets can be selected (`Ctrl`/`Shift` + click) and run with **Execute now**, each as its own execution. [Read more](test_sets.md#executing-several-test-sets-at-once)
 - Multiple selected test sets can be deleted at once; either all or none are deleted, and their executions are kept. [Read more](test_sets.md#deleting-several-test-sets)
 - A running trial run can be stopped with the stop icon in its window; the log so far is kept and the run is shown as **Cancelled**. [Read more](test_case_repository.md#stopping-a-trial-run)
+- Application metrics can be exported to Prometheus at `/management/prometheus`, protected by a dedicated scrape credential. The helm chart can create a `ServiceMonitor` or add scrape pod annotations; both are off by default. [Read more](deployment.md#prometheus-metrics)
 
 #### Changes
 

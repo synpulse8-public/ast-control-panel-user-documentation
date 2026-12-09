@@ -209,9 +209,87 @@ The standard endpoints such as `/actuator/health` or `/actuator/info` are not av
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | `/management/health` | Health status of the application. Use it for Kubernetes liveness/readiness probes, load balancer health checks and monitoring tools. |
 | `/management/info`   | Application information such as the deployed version (`git.build.version`), commit ID, active Spring profiles and the AST Core configuration source (`astCore.configurationSource`). |
+| `/management/prometheus` | Application metrics in the Prometheus format. Protected by a dedicated scrape credential, see [Prometheus metrics](#prometheus-metrics). |
 
-Both endpoints are accessible without authentication.
+`/management/health` and `/management/info` are accessible without authentication.
 
 !!! info
     If you set a [custom context path](#setting-a-custom-context-path), the endpoints are served under it, e.g. `/your-context-path/management/health`.
+
+### Prometheus metrics
+The application can export its metrics (JVM, HTTP requests, database connection pool and others) to Prometheus at `/management/prometheus`. 
+All metrics carry the `application` tag with the application name.
+
+The endpoint only accepts a dedicated scrape credential sent with HTTP Basic authentication, regardless of the login mode. User and admin logins, local or SSO, are not accepted. 
+As long as no scrape credential is configured, the endpoint stays closed and returns `401 Unauthorized`.
+
+| Property                                    | Environment variable                      | Description                         |
+|---------------------------------------------|-------------------------------------------|-------------------------------------|
+| `ast-control-panel.metrics.scrape.username` | `ASTCONTROLPANEL_METRICS_SCRAPE_USERNAME` | User name Prometheus scrapes with.  |
+| `ast-control-panel.metrics.scrape.password` | `ASTCONTROLPANEL_METRICS_SCRAPE_PASSWORD` | Password Prometheus scrapes with.   |
+
+!!! warning "Important"
+    Both the user name and the password have to be set. If only one of them is set, the endpoint stays closed and a warning is logged on startup.
+
+You can check the endpoint with:
+```bash
+curl -u prometheus:<password> http://<host>:<port>/management/prometheus
+```
+
+#### Enabling metrics in the helm chart
+Metrics are disabled in the helm chart by default. To enable them:
+
+1. Create a Kubernetes secret with the scrape credential in the namespace of the deployment:
+    ```bash
+    kubectl create secret generic ast-metrics-scrape --from-literal=username=prometheus --from-literal=password=<password>
+    ```
+2. Set `metrics.enabled: true` in your `Values.yaml`. The chart then passes the credential from the secret to the application, so you don't have to add the environment variables to `env` or `envSecrets`.
+3. Choose how Prometheus finds the application: with a `ServiceMonitor` (Prometheus Operator) or with pod annotations.
+
+```yaml
+metrics:
+    enabled: true
+    scrapeSecret:
+        name: ast-metrics-scrape
+        usernameKey: username
+        passwordKey: password
+    podAnnotations:
+        enabled: false
+    serviceMonitor:
+        enabled: true
+        interval: 30s
+        labels:
+            release: kube-prometheus-stack
+        scheme: http
+        tlsConfig: {}
+```
+
+| Value                            | Description                                                                                                       | Default              |
+|----------------------------------|-------------------------------------------------------------------------------------------------------------------|----------------------|
+| `metrics.enabled`                | Passes the scrape credential to the application. Required for the options below.                                 | `false`              |
+| `metrics.scrapeSecret.*`         | Name of the secret and the keys of the user name and password in it.                                             | `ast-metrics-scrape`, `username`, `password` |
+| `metrics.serviceMonitor.enabled` | Creates a `ServiceMonitor` that scrapes the endpoint with the credential from the secret.                        | `false`              |
+| `metrics.serviceMonitor.interval`| Scrape interval.                                                                                                  | `30s`                |
+| `metrics.serviceMonitor.labels`  | Labels of the `ServiceMonitor`. They have to match the `serviceMonitorSelector` of your Prometheus.              | `{}`                 |
+| `metrics.serviceMonitor.scheme`  | `http`, or `https` if [SSL is enabled in the container](#setting-up-a-keystore-for-ssl).                          | `http`               |
+| `metrics.serviceMonitor.tlsConfig` | TLS settings of the scrape, e.g. `insecureSkipVerify: true` for a self-signed certificate.                     | `{}`                 |
+| `metrics.podAnnotations.enabled` | Adds the `prometheus.io/scrape`, `prometheus.io/port` and `prometheus.io/path` annotations to the pod.           | `false`              |
+
+The chart adds the [custom context path](#setting-a-custom-context-path) to the scrape path automatically.
+
+!!! info "ServiceMonitor"
+    The `ServiceMonitor` requires the Prometheus Operator (e.g. the `kube-prometheus-stack`) and its CRDs in the cluster. 
+    The scrape secret has to be in the same namespace as the deployment.
+
+!!! warning "Pod annotations"
+    The annotations cannot carry the credential. The Prometheus scrape job that discovers the pods has to be configured with `basic_auth` using the scrape credential, otherwise the scrape fails with `401 Unauthorized`.
+
+#### Without the helm chart
+In a [docker](#using-docker) or [your own](#using-your-own-deployment-setup) deployment, set the `ASTCONTROLPANEL_METRICS_SCRAPE_USERNAME` and `ASTCONTROLPANEL_METRICS_SCRAPE_PASSWORD` environment variables and configure your Prometheus scrape job with `basic_auth` and the path `/management/prometheus`.
+
+#### HTTP request percentiles
+HTTP request durations (`http_server_requests_seconds`) are exported as histogram buckets, so you can calculate percentiles in Prometheus, for example the 95th percentile per URI:
+```promql
+histogram_quantile(0.95, sum by (le, uri) (rate(http_server_requests_seconds_bucket[5m])))
+```
 
