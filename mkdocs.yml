@@ -33,7 +33,6 @@ nav:
         - Overview: user_guide_overview.md
         - Getting started: getting_started.md
         - Login: login.md
-        - Administration: admin.md
         - Landing page and Navigation: navigation.md
         - Test case repository: test_case_repository.md
         - Test script definition:
@@ -46,8 +45,9 @@ nav:
             - Methods: methods.md
         - Test sets: test_sets.md
         - Executions: executions.md
-        - Analytics: analytics.md
         - Reports: reports.md
+        - Analytics: analytics.md
+        - Administration: admin.md
         - Frequently used terms and metatypes: glossary_of_terms.md
     - Integration guide:
         - Overview: integration_overview.md
