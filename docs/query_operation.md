@@ -17,7 +17,7 @@ To dynamically load an object's ID, you can use a combination of the id and prop
 
 |Attributes|Description|
 |---|---|
-|*id* (IN)|The object can be identified by its key (e.g. ISIN:LU0055731813, RS) or an internal id (e.g. #198276). <br>Specify its metatype instead, if you want to query an object dynamically. (e.g. {bp} for business partner)|
+|*id* (IN)|The object can be identified by its key (e.g. ISIN:LU0055731813, RS) or an internal id (e.g. #198276). <br>Specify its [metatype](metatypes.md) instead, if you want to query an object dynamically. (e.g. {bp} for business partner)|
 |*property* (IN)|Properties of object to be retrieved. <br> If you specified a metatype in the ID, then here specify the criteria like class_id('bp_custr_type')=custr#AND#ref_curry_id!=CHF (more examples below). If none is found, the result will be empty.|
 |*object-type* (IN)|Type of object to be retrieved.|
 |*domain-type* (IN)|Domain-type of object to be retrieved. This parameter is used in special cases where an object of a given specific type is accessed in a different way. For example objects of type asset are accessed as instances of "obj_asset_realsec".|
@@ -45,7 +45,7 @@ Alternatively you can use the id and property to load dynamically an order id wi
 
 |Attributes|Description|
 |---|---|
-|*id* (IN)|Id of order to be retrieved. Alternatively an order key can be used (e.g. extl_ref_nr: "ABCD").<br>Specify its metatype instead, if you want to query an order dynamically. (e.g. {bp} for business partner)|
+|*id* (IN)|Id of order to be retrieved. Alternatively an order key can be used (e.g. extl_ref_nr: "ABCD").<br>Specify its [metatype](metatypes.md) instead, if you want to query an order dynamically. (e.g. {bp} for business partner)|
 |*property* (IN)|Properties of the order to be retrieved.<br> If you specified a metatype in the ID, then here specify the criteria like class_id('bp_custr_type')=custr#AND#ref_curry_id!=CHF (more examples below). If none is found, the result will be empty.|
 |*select* (OUT)|Target variable where the read property is stored.|
 

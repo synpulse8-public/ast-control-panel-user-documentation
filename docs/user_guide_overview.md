@@ -106,8 +106,8 @@ You can use the sidebar on the left for navigation or the tiles below to jump to
 
             <a class="card-link" href="../glossary_of_terms">
                 <article>
-                    <h3>Frequently used terms and metatypes</h3>
-                    <p>Glossary of terms and commonly used metatypes</p>
+                    <h3>Glossary</h3>
+                    <p>Terms used in the control panel and in test scripts</p>
                     <p><strong>Learn more →</strong></p>
                 </article>
             </a>
@@ -126,6 +126,7 @@ The test script definition is split into several pages:
 - [Verify operations](verify_operations.md)
 - [Control statements](control_statements.md)
 - [Methods](methods.md)
+- [Metatypes](metatypes.md): frequently used Avaloq business types for `new-doc` and dynamic queries
 
 ## See also
 

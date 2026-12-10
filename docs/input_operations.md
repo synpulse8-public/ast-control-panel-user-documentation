@@ -18,7 +18,7 @@ If order validation failures occur when the final workflow action is executed, t
 
 |Attributes|Description|
 |---|---|
-|*type* (IN)|Avaloq Meta Type|
+|*type* (IN)|Avaloq Meta Type, see [Metatypes](metatypes.md)|
 |*init-action* (IN)|Initialization workflow action|
 |*ctx-action* (IN)|Performs a context action that creates a new order (alternative to the parameter init-action).|
 |*close-action* (IN)|Closing workflow action|

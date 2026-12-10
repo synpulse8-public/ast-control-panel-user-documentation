@@ -43,13 +43,14 @@ nav:
             - Verify operations: verify_operations.md
             - Control statements: control_statements.md
             - Methods: methods.md
+            - Metatypes: metatypes.md
         - Test sets: test_sets.md
         - Running and scheduling tests: running_tests.md
         - Executions: executions.md
         - Reports: reports.md
         - Analytics: analytics.md
         - Administration: admin.md
-        - Frequently used terms and metatypes: glossary_of_terms.md
+        - Glossary: glossary_of_terms.md
     - Integration guide:
         - Overview: integration_overview.md
         - Deployment: deployment.md
