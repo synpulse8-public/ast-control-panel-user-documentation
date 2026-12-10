@@ -44,6 +44,7 @@ nav:
             - Control statements: control_statements.md
             - Methods: methods.md
         - Test sets: test_sets.md
+        - Running and scheduling tests: running_tests.md
         - Executions: executions.md
         - Reports: reports.md
         - Analytics: analytics.md

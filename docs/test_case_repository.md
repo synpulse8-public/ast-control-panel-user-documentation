@@ -239,8 +239,10 @@ The **Trial Run** feature allows users to execute the test case immediately.
 A [trial run window](#trial-run-window) is displayed where you can see the logs of the execution in real-time. 
 This is useful for quick validation of the test case logic. No reports are generated for trial runs, and the execution is not recorded in the system.
 
-The **Schedule** feature allows users to schedule the execution of the test case for a later time or date. This execution is recorded in the system, and reports are generated for it.
+The **Schedule** feature opens the [Schedule execution dialog](running_tests.md#schedule-execution-dialog), where you choose the Avaloq instance and when the test case runs, once or recurring. This execution is recorded in the system, and reports are generated for it.
 It can be visible in the [Executions](executions.md) tab, where you can see all scheduled and executed runs.
+
+For a comparison of all ways to run tests, see [Running and scheduling tests](running_tests.md).
 
 #### Trial run window
 When you click **Trial Run**, a logs panel opens at the bottom of the editor. Each trial run is shown in its own window (a tab in this panel) named `Execution: <test case name> (<number>)`. 
@@ -376,7 +378,7 @@ Other functionalities are available via the context menu, which can be accessed 
 | Import test cases        | Imports test case into selected folder from file.                                          |
 | Create new method        | Creates new method in selected folder                                                      |
 | Import methods           | Imports new method from file                                                               |
-| Schedule                 | Opens a dialog to schedule a single execution or a series of executions for the test case. |
+| Schedule                 | Opens a dialog to schedule a single execution or a series of executions for all test cases in the folder and its subfolders. See [Schedule](running_tests.md#schedule). |
 | Create New Test Set      | Allows the user to create a new group or suite and add the current test case to it.        |
 | Add to Existing Test Set | Enables the user to add the selected test case to an already existing test set.            |
 
@@ -390,7 +392,7 @@ Other functionalities are available via the context menu, which can be accessed 
 |--------------------------|--------------------------------------------------------------------------------------------|
 | Move to                  | Opens a dialog to move selected testcase to another location in the tree structure.        |
 | Delete Test Case         | Permanently removes a test case from the repository. Note: This action cannot be undone.   |
-| Schedule                 | Opens a dialog to schedule a single execution or a series of executions for the test case. |
+| Schedule                 | Opens a dialog to schedule a single execution or a series of executions for the test case. See [Schedule](running_tests.md#schedule). |
 | Create New Test Set      | Allows the user to create a new group or suite and add the current test case to it.        |
 | Add to Existing Test Set | Enables the user to add the selected test case to an already existing test set.            |
 

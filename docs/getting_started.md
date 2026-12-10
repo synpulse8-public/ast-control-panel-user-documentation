@@ -27,7 +27,7 @@ Prerequisites checklist:
 1. **Open Tests** → [Test case repository](test_case_repository.md)
 2. **Create or open a test case** (Create New or tree context menu)
 3. **Attach test data** (optional Excel upload in right panel)
-4. **Run the test**
+4. **Run the test** → [Running and scheduling tests](running_tests.md)
     - **Trial Run** — quick run of the open test case from the editor
     - **Schedule** — run now or later (also from test sets)
 5. **Check the result**

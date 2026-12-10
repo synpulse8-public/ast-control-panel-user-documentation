@@ -6,7 +6,7 @@ The sections follow the typical workflow:
 
 - **Get started**: log in, choose your Avaloq instance, find your way around the control panel and run your first test.
 - **Write test cases**: create and manage test cases in the Test case repository, use the test case editor and its Trial Run, and look up the XML syntax in the test script definition.
-- **Organise and execute**: group test cases into test sets, schedule them and monitor their runs in the Executions view.
+- **Organise and execute**: group test cases into test sets, run or schedule them, and monitor their runs in the Executions view.
 - **Analyse results**: open execution reports and download aggregated data from Analytics.
 
 Administrators will also find a section on managing users, monitoring the application health, metrics and logs, and changing the application configuration.
@@ -59,7 +59,15 @@ You can use the sidebar on the left for navigation or the tiles below to jump to
             <a class="card-link" href="../test_sets">
                 <article>
                     <h3>Test sets</h3>
-                    <p>Creating, scheduling and executing test sets</p>
+                    <p>Grouping test cases and defining their execution order</p>
+                    <p><strong>Learn more →</strong></p>
+                </article>
+            </a>
+
+            <a class="card-link" href="../running_tests">
+                <article>
+                    <h3>Running and scheduling tests</h3>
+                    <p>Trial Run, Execute Now and Schedule, once or recurring</p>
                     <p><strong>Learn more →</strong></p>
                 </article>
             </a>

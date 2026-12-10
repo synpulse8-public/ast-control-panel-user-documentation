@@ -21,8 +21,8 @@ An important feature of this menu is the context menu, which appears when a user
 |----------------------|----------------------------------------------------------------------------------------------|
 | Modify Test Set Info | Allows user to change the name                                                               |
 | Duplicate Test Set   | Creates a copy of the test set, see [Duplicate test set](#duplicate-test-set)                |
-| Schedule             | Allows the user to schedule an execution of test set                                         |
-| Execute Now          | Immediate execution of test set                                                              |
+| Schedule             | Schedules an execution of the test set, see [Schedule](running_tests.md#schedule)            |
+| Execute Now          | Immediate execution of the test set, see [Execute now](running_tests.md#execute-now)          |
 | Delete Test Set      | Deletes test set                                                                             |
 
 ### Selecting several test sets
@@ -73,8 +73,8 @@ The primary content area is divided into two key sections. At the top, a metadat
 The Definitions tab shown in the previous image lists all the individual test cases included in the test set. For each test case, it displays its name, execution sequence, and whether it is Deactivated.
 This organized table gives the user a clear view of which tests are part of the set and their execution order.
 
-You can also see four buttons: `Schedule`, `Execute Now`, `Duplicate` and `Edit`. `Schedule` is used for scheduling the test set for a certain time. 
-`Execute Now` executes the testcase immediately. `Duplicate` creates a copy of the test set, see [Duplicate test set](#duplicate-test-set). `Edit` button allows you to edit the test set: Adding/removing testcases, changing order of testcases (individually or several at once) etc.
+You can also see four buttons: `Schedule`, `Execute Now`, `Duplicate` and `Edit`. `Schedule` schedules the test set for a certain time, once or recurring. 
+`Execute Now` starts the test set immediately on the instance selected in the header. See [Running and scheduling tests](running_tests.md) for the differences. `Duplicate` creates a copy of the test set, see [Duplicate test set](#duplicate-test-set). `Edit` button allows you to edit the test set: Adding/removing testcases, changing order of testcases (individually or several at once) etc.
 
 When in edit mode, the following options are available:
 
@@ -322,7 +322,9 @@ The execution history of the original test set, including its scheduled executio
 
 
 ## Scheduling and Executing Test Sets
-If you want to execute a test set immediately, you can select 'Execute now' from the Definitions tab. This will run the test set on selected instance and show results in Reports tab.
+A test set can be started immediately with **Execute Now** or scheduled for a later time, once or recurring, with **Schedule**. Both are available in the [Definitions tab](#definitions-tab) and in the [context menu](#context-menu) of the test set.
+
+For the differences between Execute Now and Schedule, the fields of the schedule dialog and recurring executions, see [Running and scheduling tests](running_tests.md). The executions of the test set are listed in its [Reports tab](#reports-tab) and in the [Executions](executions.md) tab.
 
 ### Executing several test sets at once
 To start several test sets immediately, [select them](#selecting-several-test-sets) in the repository tree, click the three dots next to one of the selected test sets and choose **Execute now**.
@@ -343,14 +345,4 @@ If one test set cannot be started, the others are still started. To start a fail
 <figcaption>Message after all selected test sets were started</figcaption>
 
 !!! info
-    Like **Execute now** for a single test set, the executions are started without a Jira Xray Execution ID, so their results are not sent to Xray. Use **Schedule** for each test set if the results should be synchronized.
-
-When clicking on the Schedule button a dialog will appear, allowing you to set up the parameters for scheduling the execution of the test set. You can select the specific test set and instance on which it will run, as well as the scheduled date and time for execution. 
-Additionally, there are options to configure recurrence if you want the test set to run on a regular basis.
-
-The interface consists of a detailed, scrollable table that functions as the central log for both scheduled and completed test runs, structured to provide a comprehensive record of execution history.
-
-![test_set_scheduling.png](assets/UserDocumentationM/test_set_scheduling.png)
-<figcaption> A modal dialog illustrating the "Schedule execution" interface, detailing parameters for test set execution including selection of test set and instance, scheduled date/time, and recurrence options.</figcaption>
-
-You will be able to see the scheduled execution in the table in the [Executions](executions.md) tab.
+    Like **Execute now** for a single test set, the executions are not sent to Jira Xray or HP ALM. Use **Schedule** for each test set if the results should be synchronized.
