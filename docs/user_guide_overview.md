@@ -1,11 +1,15 @@
 # User Guide Overview
 
-This section provides all the information for the users to get started with the AST test automation tool, including how to access the control panel, navigate through its features.
+This section provides all the information users need to work with the AST test automation tool, from accessing the control panel to running tests and analysing their results.
 
-You will be introduced to the various parts of the control panel, such as the Executions view, Test Cases and Test Sets management, and the reporting features. 
-There is also a whole section dedicated to the administration of the tool, where you can learn how to manage users, view system metrics, and configure application settings.
+The sections follow the typical workflow:
 
-One of the larger sections is dedicated to writing of test cases, where you can learn how to create and manage your test cases, and how to use the AST test case editor.
+- **Get started**: log in, choose your Avaloq instance, find your way around the control panel and run your first test.
+- **Write test cases**: create and manage test cases in the Test case repository, use the test case editor and its Trial Run, and look up the XML syntax in the test script definition.
+- **Organise and execute**: group test cases into test sets, schedule them and monitor their runs in the Executions view.
+- **Analyse results**: open execution reports and download aggregated data from Analytics.
+
+Administrators will also find a section on managing users, monitoring the application health, metrics and logs, and changing the application configuration.
 
 You can use the sidebar on the left for navigation or the tiles below to jump to the section you are interested in.
 
@@ -14,8 +18,8 @@ You can use the sidebar on the left for navigation or the tiles below to jump to
         <div class="grid cards" markdown>
             <a class="card-link" href="../getting_started">
                 <article>
-                    <h3>Getting Started</h3>
-                    <p>Brief guide on how to get started</p>
+                    <h3>Getting started</h3>
+                    <p>First login, instance selection and your first test run</p>
                     <p><strong>Start here →</strong></p>
                 </article>
             </a>
@@ -23,31 +27,23 @@ You can use the sidebar on the left for navigation or the tiles below to jump to
             <a class="card-link" href="../login">
                 <article>
                     <h3>Login</h3>
-                    <p>Information on how to access the app</p>
-                    <p><strong>See login →</strong></p>
-                </article>
-            </a>
-
-            <a class="card-link" href="../admin">
-                <article>
-                    <h3>Administration</h3>
-                    <p>User Management. API. Logs. </p>
-                    <p><strong>See administration →</strong></p>
+                    <p>Signing in and managing your account settings</p>
+                    <p><strong>Learn more →</strong></p>
                 </article>
             </a>
 
             <a class="card-link" href="../navigation">
                 <article>
-                    <h3>Landing page and Navigation</h3>
-                    <p>Brief summary of application sections </p>
-                    <p><strong>Explore →</strong></p>
+                    <h3>Landing page and navigation</h3>
+                    <p>Landing page and the main and secondary menus</p>
+                    <p><strong>Learn more →</strong></p>
                 </article>
             </a>
 
-            <a class="card-link" href=../test_case_repository>
+            <a class="card-link" href="../test_case_repository">
                 <article>
                     <h3>Test case repository</h3>
-                    <p>Overview of test cases management </p>
+                    <p>Managing test cases, the test case editor and Trial Run</p>
                     <p><strong>Learn more →</strong></p>
                 </article>
             </a>
@@ -55,47 +51,76 @@ You can use the sidebar on the left for navigation or the tiles below to jump to
             <a class="card-link" href="../test_script_and_test_data">
                 <article>
                     <h3>Test script definition</h3>
-                    <p>Guide on how to write test cases </p>
-                    <p><strong>See guide →</strong></p>
+                    <p>XML structure, operations, control statements and methods</p>
+                    <p><strong>Learn more →</strong></p>
                 </article>
             </a>
 
             <a class="card-link" href="../test_sets">
                 <article>
                     <h3>Test sets</h3>
-                    <p>Information on how to use test sets</p>
-                    <p><strong>See guide →</strong></p>
+                    <p>Creating, scheduling and executing test sets</p>
+                    <p><strong>Learn more →</strong></p>
                 </article>
             </a>
 
-             <a class="card-link" href="../executions">
+            <a class="card-link" href="../executions">
                 <article>
                     <h3>Executions</h3>
-                    <p>How to use the executions view</p>
-                    <p><strong>See guide →</strong></p>
+                    <p>Monitoring scheduled, running and finished executions</p>
+                    <p><strong>Learn more →</strong></p>
                 </article>
             </a>
-            <a class="card-link" href="../analytics">
-                <article>
-                    <h3>Analytics</h3>
-                    <p>Overview of Analytics page</p>
-                    <p><strong>See overview →</strong></p>
-                </article>
-            </a>
+
             <a class="card-link" href="../reports">
                 <article>
                     <h3>Reports</h3>
-                    <p>How to use the reporting features</p>
-                    <p><strong>See guide →</strong></p>
+                    <p>HTML, XML and Excel execution reports and their customisation</p>
+                    <p><strong>Learn more →</strong></p>
                 </article>
             </a>
+
+            <a class="card-link" href="../analytics">
+                <article>
+                    <h3>Analytics</h3>
+                    <p>CSV exports of historical and latest execution results</p>
+                    <p><strong>Learn more →</strong></p>
+                </article>
+            </a>
+
+            <a class="card-link" href="../admin">
+                <article>
+                    <h3>Administration</h3>
+                    <p>Users, health, metrics, logs, configuration, maintenance and API</p>
+                    <p><strong>Learn more →</strong></p>
+                </article>
+            </a>
+
             <a class="card-link" href="../glossary_of_terms">
                 <article>
                     <h3>Frequently used terms and metatypes</h3>
-                    <p>Overview of terms and metatypes</p>
-                    <p><strong>See overview →</strong></p>
+                    <p>Glossary of terms and commonly used metatypes</p>
+                    <p><strong>Learn more →</strong></p>
                 </article>
             </a>
         </div>
     </div>
 </section>
+
+## Test script reference
+
+The test script definition is split into several pages:
+
+- [Test script and test data](test_script_and_test_data.md): XML structure of a test script and how to use test data from Excel
+- [Integration of script languages](integration_of_script_languages.md)
+- [Input operations](input_operations.md)
+- [Query operations](query_operation.md)
+- [Verify operations](verify_operations.md)
+- [Control statements](control_statements.md)
+- [Methods](methods.md)
+
+## See also
+
+- [AI integration](ai.md): create test cases from an audit trail and use the AI Assistant in the test case editor (available when the AI integration is enabled)
+- [FAQ](faq.md)
+- [Best practices](best_practices.md)
