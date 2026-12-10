@@ -91,6 +91,12 @@ For more details on the topic of adding testcases check out the chapter [Add tes
 #### Sequence of execution
 
 Sequence can be parallel or sequential. In parallel execution, all test cases are executed simultaneously, while in sequential execution, test cases are executed one after the other in a specified order.
+
+The sequence is made of numbered **execution steps**. All test cases in the same execution step run in parallel, and the next execution step starts when the previous one has finished. An execution step with more than one test case is called a **parallel step**. In the control panel, execution steps are labelled *Step*, for example in the *Step* column of the [execution report](reports.md#test-cases-of-the-execution), the *Set step* dialog and the *Insert as step* option.
+
+!!! info
+    An execution step of a test set is not the same as a [test step](test_script_and_test_data.md#test-steps) of a test script. Test steps (`<input>`, `<query>`, `<verify>`) are part of the XML of a single test case, while execution steps define the order in which whole test cases run.
+
 The image below shows that the two test cases are set to execute in parallel as indicated by the line before the second test case. 
 The third test case has a number next to it, which means that it will be executed after the first two test cases are finished.
 
@@ -312,7 +318,7 @@ If the name of the original test set is too long to add the suffix within the ma
 The copy contains the following from the original test set:
 
 - The description
-- All test cases in the same order, with the same [sequence of execution](#sequence-of-execution) (steps and parallel steps)
+- All test cases in the same order, with the same [sequence of execution](#sequence-of-execution) (execution steps and parallel steps)
 - The **Deactivated** and [Stop if fail](#stop-execution-on-failure) settings and the selected instance of each test case
 
 The execution history of the original test set, including its scheduled executions and reports, is not copied.

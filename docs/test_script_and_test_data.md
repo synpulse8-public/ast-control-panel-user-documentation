@@ -43,6 +43,9 @@ AST differentiates between three primary step types:
 
 AST executes test steps sequentially, from top to bottom. The test script language employs a single flow control model and does not support nested flow controls.
 
+!!! info
+    Test steps are part of the test script of a single test case. They are not the same as the *Step* shown in test sets and execution reports, which is the [execution step](test_sets.md#sequence-of-execution) that defines the order in which whole test cases run.
+
 ### Conditional Execution
 
 A **condition** can be defined for any **test step**. If the condition is met, the step executes; otherwise, it is skipped. **Conditions** can be based on **Avaloq script** or **JavaScript**:
@@ -176,9 +179,9 @@ These tags serve as the fundamental "glue" between test steps and operations, al
 
 The preceding chapters introduced the basic elements of a test case, specifically the three core steps: input, query, and verify. This section provides a simple, illustrative example. The context for this test case is the requirement to create a Person and an Address as test data within the test system.
 
-#### Step 1: Address Creation
+#### Part 1: Address Creation
 
-The first step involves creating a new Address record in the system using the `<input>` block.
+The first part involves creating a new Address record in the system using the `<input>` block.
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -200,9 +203,9 @@ The first step involves creating a new Address record in the system using the `<
 </testcase>
 ~~~
 
-#### Step 2: Person Creation and Address ID Transfer
+#### Part 2: Person Creation and Address ID Transfer
 
-The second step is the creation of a Person record that uses the address created in the first step. If a unique identifier was not explicitly used during the address creation, its ID must be transferred using a temporary value.
+The second part adds a second input step that creates a Person record using the address created in the first input step. If a unique identifier was not explicitly used during the address creation, its ID must be transferred using a temporary value.
 
 To facilitate this transfer, a parameter is populated within the address creation's input section using the tag `<out property="id" select="addr_doc_id" />`. This transfers the newly created address ID to the local variable `addr_doc_id`.
 
@@ -242,9 +245,9 @@ To facilitate this transfer, a parameter is populated within the address creatio
 </testcase>
 ~~~
 
-#### Step 3: Verification
+#### Part 3: Verification
 
-Following the creation steps, the `<verify>` statement is used to confirm that the Person record was successfully created. This involves reading the status of the person into the variable a_status_2 using an avaloq-expr and subsequently writing this status to the log via the `<descn>` tag.
+Following the two input steps, the `<verify>` statement is used to confirm that the Person record was successfully created. This involves reading the status of the person into the variable a_status_2 using an avaloq-expr and subsequently writing this status to the log via the `<descn>` tag.
 
 The `<verify>` block checks if the status of the newly created person (referenced by the variable `$person_doc_id`) equals the expected value, 90.
 

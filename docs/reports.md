@@ -49,7 +49,7 @@ The table lists the test cases of the execution:
 
 | Column                            | Description                                                                                                                                                                                                  |
 |-----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Step                              | Position of the test case in the [sequence of execution](test_sets.md#sequence-of-execution). Test cases executed in parallel share the same step.                                                           |
+| Step                              | The [execution step](test_sets.md#sequence-of-execution) of the test case, i.e. its position in the sequence of execution. Test cases executed in parallel share the same execution step. Not to be confused with the test steps inside the test script. |
 | Test Case                         | Name and version of the test case. Click the name to open the test case in the [Tests](test_case_repository.md) view.                                                                                       |
 | Stop if fail                      | A check mark if [Stop if fail](test_sets.md#stop-execution-on-failure) was enabled for the test case when the execution was scheduled, a dash otherwise.                                                    |
 | Execution Status                  | Status icon of the test case. **Log** opens its log. While the test case is running, **Stop** stops only this test case.                                                                                     |
@@ -70,7 +70,7 @@ If no report is available, the **Reports** button is not shown.
 
 The execution report table can be sorted by clicking a column header. The following columns are sortable:
 
-- **Step**: sorted by the execution sequence number.
+- **Step**: sorted by the execution step number.
 - **Test Case**: sorted alphabetically by the test case name (including its version).
 - **Execution Status**: sorted alphabetically by the displayed status (Cancelled, Error, Failed, Processing, Scheduled, Skipped, Success).
 - **Start** and **End**: sorted chronologically.
@@ -113,7 +113,7 @@ You can change any of the prefilled values before you schedule the execution. Wh
 
 ### Log
 
-The log records every step of the run as it happens. You can open it with **Log** in the [execution report](#test-cases-of-the-execution) or download it from the **Reports** menu.
+The log records every test step and operation of the run as it happens. You can open it with **Log** in the [execution report](#test-cases-of-the-execution) or download it from the **Reports** menu.
 
 ### XML Report
 !!! info
