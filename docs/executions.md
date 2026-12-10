@@ -74,8 +74,9 @@ In certain filters you can also select multiple values. For example, you can sel
 
 ### Execution details
 
-Clicking a table row of a Running or Finished execution will show the same functionality as shown in the Test set [reports tab](test_sets.md#reports-tab).
-From this report you can also [schedule selected test cases again](test_sets.md#scheduling-test-cases-again-from-the-report) on the Avaloq instance the execution ran on.
+Clicking a table row of a Running or Finished execution opens its [execution report](reports.md#execution-report). There you can see the status of every test case, download their reports, stop the execution and [schedule selected test cases again](reports.md#scheduling-test-cases-again-from-the-report) on the Avaloq instance the execution ran on.
+
+A running execution can also be stopped with the stop icon at the end of its row.
 
 When clicking a table row of a Scheduled execution a dialog will be shown that gives you the option to modify or cancel the scheduled execution.
 

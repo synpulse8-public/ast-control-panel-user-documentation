@@ -174,7 +174,7 @@ To download a report of an earlier run, click **Reports** in the row of that run
 - **XML**
 - **Excel**
 
-Only the formats that were generated for the run are listed. If no report is available for a run, a dash is shown instead of the **Reports** button.
+Only the formats that were generated for the run are listed. If no report is available for a run, a dash is shown instead of the **Reports** button. For a description of the formats, see [Report formats](reports.md#report-formats).
 
 ![run-history-reports.png](assets/ControlPanelDocu/run-history-reports.png)
 <figcaption>Downloading a report of an earlier run</figcaption>
@@ -183,8 +183,10 @@ Only the formats that were generated for the run are listed. If no report is ava
 
 ### Execution Reporting
 
-After a test case has been executed, a user can access its detailed report. You can access it by clicking on the last run status in test case details.
-This report offers different formats for download (Log, HTML, XML, Excel).
+After a test case has been executed, you can download the reports of its last run by clicking the last run status in the test case details.
+The reports are available in the formats Log, HTML, XML and Excel, see [Report formats](reports.md#report-formats).
+
+To see the test case together with the other test cases of the same execution, open the execution in the [Executions](executions.md) tab. For an overview of all places where reports are available, see [Where to find reports](reports.md#where-to-find-reports).
 
 
 ![execureport.png](assets/ControlPanelDocu/execureport.png)

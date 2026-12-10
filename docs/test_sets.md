@@ -213,7 +213,7 @@ Where you drop the test cases determines how they are placed:
 #### Stop execution on failure
 
 You can select the **Stop if fail** checkbox for a test case so that if it fails, the remaining test cases in the set are skipped.
-When that happens, test cases with a higher sequence number are skipped and marked as skipped in the execution [report](#reports-tab).
+When that happens, test cases with a higher sequence number are skipped and marked as skipped in the [execution report](reports.md#execution-report).
 
 ![stop_if_fail.png](assets/ControlPanelDocu/stop-if-fail.png)
 <figcaption>Enabling the option to stop execution on failure</figcaption>
@@ -239,71 +239,22 @@ To save changes you made to the test set you need to click on the `Save` button,
 The Summary tab shown in the image below allows you to select the instance on which the selected test set was executed and the date range for which you want to see the summary.
 Summary works as an overview. For more details, check the Reports tab.
 
-The table lists the latest execution of each test case in the test set. The **Execution Status** column shows its result with the same status icons as the execution report and the [run history](test_case_repository.md#run-history) of a test case. Hover over an icon to see the status as text. Click the column header to sort the table by status. A dash (**-**) is shown when the execution has no recognized result.
+The table lists the latest execution of each test case in the test set. The **Execution Status** column shows its result with the same status icons as the [execution report](reports.md#execution-report) and the [run history](test_case_repository.md#run-history) of a test case. Hover over an icon to see the status as text. Click the column header to sort the table by status. A dash (**-**) is shown when the execution has no recognized result.
 
 ![tssummarytab.png](assets/ControlPanelDocu/tssummarytab.png)
 <figcaption>Summary tab content with displayed data for specific instance and date range</figcaption>
 
 ### Reports tab
-The Reports tab contains the full table with many fields that can be set up for a different view.
+The Reports tab lists all scheduled, running and finished executions of the test set. It is the same table as in the [Executions](executions.md) tab, limited to this test set, so the columns are described there.
+
 ![tsreportstab.png](assets/ControlPanelDocu/tsreportstab.png)
 <figcaption>Reports display for selected test set</figcaption>
 
-The table is designed to provide a comprehensive overview of all scheduled and executed test runs, allowing users to track the history and outcomes of their test executions effectively.
-The table columns organize data points to track the execution timeline and ownership. These include the Start Date, End Date, Scheduled Date, and Creation Date, allowing for tracking of initiation and completion times. 
-Additional columns identify the User Name responsible for the run and the specific Test Set or test case that was executed. Each execution is uniquely identified by an Execution ID and has a specific Status, such as "Finished."
+The **Execution Status** column shows how many test cases of the execution ended with each status, for example Success, Failed and Error. See [Summary and status filter](reports.md#summary-and-status-filter) for the meaning of each status.
 
-The table includes a summary of execution results, detailing the number of Tests:
-
-| Execution result | Details                                                                                  |
-|------------------|------------------------------------------------------------------------------------------|
-| Passed           | Execution finished successfully                                                          |
-| Failed           | Execution finished but failed a condition                                                |
-| Error            | Execution did not finish, probably due to technical reasons                               |
-| Skipped          | Execution was not started because a preceding test case failed or the execution was cancelled |
-| Cancelled        | Execution was being executed and cancelled by the user                                   |
-| Scheduled        | Execution that is going to be executed at a set time in the future                       |
-
-This numerical breakdown offers an immediate status of the execution outcome. The right-most columns provide action options, including viewing Reports and controls to Modify or Delete a scheduled run.
-
-
-A separate detail window, accessed by clicking the desired row, provides a focused view of a single execution. At the top, a summary displays the total number of tests run and the breakdown of passed, failed, error, and pending results. A "Summary HTML report" button is available for a full report generation.
-
-![ast_scheduling_detail.png](assets/UserDocumentationM/ast_scheduling_detail.png)
-<figcaption>Screenshot of the Test Case Reporting detail window with pass/fail summary and report format buttons.</figcaption>
-
-Granular execution report detail. This modal window displays the results breakdown and provides links to retrieve various report formats for in-depth analysis. For more details on the report formats, see the [Reports](reports.md) section.
-
-The window lists the individual Test Cases included in the run. For each case, the Step number, the Stop if fail setting, the Status, Start time, and End time of its execution are listed. The **Step** column shows the position of the test case in the execution sequence; test cases executed in parallel share the same step number. The **Stop if fail** column shows a check mark if [Stop if fail](#stop-execution-on-failure) was enabled for the test case when the execution was scheduled, and a dash otherwise. The Reports dropdown offers access to the execution data for that specific test case in the following formats: HTML, Log, XML, and Excel. This allows for granular review and data integration. The bottom of the window provides controls to [Schedule the test run again](#scheduling-test-cases-again-from-the-report) or Close the report window.
-
-#### Sorting the execution report table
-
-The execution report table can be sorted by clicking a column header. The following columns are sortable:
-
-- **Step**: sorted by the execution sequence number.
-- **Test Case**: sorted alphabetically by the test case name (including its version).
-- **Execution Status**: sorted alphabetically by the displayed status (Cancelled, Error, Failed, Processing, Scheduled, Skipped, Success).
-- **Start** and **End**: sorted chronologically.
-- **Xray Sync Status** and **ALM Sync Status**: sorted alphabetically by the displayed sync status. These columns are only shown when Xray or ALM synchronization is used for the run.
-
-The first click sorts the column in ascending order and the second click in descending order. Only one column can be sorted at a time. Rows without a value in the sorted column (for example, test cases that have not started yet) are always shown at the bottom. Sorting works together with the status filter badges and resets when you open a different execution.
-
-#### Scheduling test cases again from the report
-
-You can schedule test cases from an execution report again, for example to repeat the test cases that failed:
-
-1. Open the execution report by clicking the execution in the Reports tab or in the [Executions](executions.md#execution-details) tab.
-2. Select one or more test cases in the report table. The `Schedule` button is enabled only when at least one test case is selected.
-3. Click `Schedule`. The *Schedule execution* dialog opens with the selected test cases.
-
-The dialog is prefilled with values from the execution you opened:
-
-- **Execution name**: the name of the execution.
-- **Avaloq instance**: the instance the execution ran on, even if a different instance is selected in the header. This way the test cases are run again on the same instance by default.
-
-If the instance of the execution is no longer available, the instance selected in the header is used instead. If that instance is not available either, the first available instance is used.
-
-You can change any of the prefilled values before you schedule the execution. When you schedule from the Tests or Test Sets screens, the instance selected in the header is still used as the default.
+- Click a running or finished execution to open its [execution report](reports.md#execution-report). From there you can download the reports of each test case, stop the execution or [schedule test cases again](reports.md#scheduling-test-cases-again-from-the-report).
+- Click a scheduled execution to [modify or cancel it](executions.md#execution-details).
+- Click the stop icon at the end of the row of a running execution to stop it.
 
 
 ## Test set creation and alterations
